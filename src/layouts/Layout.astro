@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { 
+  title, 
+  description = "PulidosYa - Detailing Automotriz Premium. Tratamiento Cerámico y Restauración de Pintura de Alta Gama." 
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<slot />
+    
+    <!-- WhatsApp Sticky Button Placeholder -->
+    <div id="whatsapp-root"></div>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--accent: 230, 0, 0; /* Sport Red */
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+</style>

@@ -1,0 +1,83 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../ui/Heading.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import { Check } from 'lucide-preact';
+import { SITE_DATA } from '../../data/site';
+
+const { pricing, whatsapp } = SITE_DATA;
+---
+
+<Section id="pricing" background="platinum" class="!text-carbon">
+  <div class="max-w-4xl mx-auto text-center mb-16">
+    <div class="text-sport-red font-bold uppercase tracking-wider mb-4">
+      Inversión, no gasto
+    </div>
+    <Heading level={2} align="center" class="text-carbon">
+      Planes de Restauración y Protección
+    </Heading>
+    <p class="text-xl text-carbon/70">
+      Elige el nivel de protección que tu vehículo merece. Cupos limitados por semana.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {pricing.map((plan) => (
+      <Card class:list={[
+        "relative flex flex-col h-full !bg-white border-2",
+        plan.featured ? "border-sport-red scale-105 z-10 shadow-2xl" : "border-carbon/5"
+      ]} hover={false}>
+        {plan.featured && (
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-sport-red text-white text-xs font-black px-4 py-1 uppercase tracking-widest rounded-full">
+            Más Popular
+          </div>
+        )}
+        
+        <div class="mb-8">
+          <h3 class="text-2xl font-black font-montserrat uppercase mb-2">{plan.name}</h3>
+          <p class="text-sm text-carbon/60">{plan.subtitle}</p>
+        </div>
+
+        <div class="mb-8 flex items-baseline gap-2">
+          <span class="text-sm font-bold text-carbon/40">$</span>
+          <span class="text-4xl font-black font-montserrat">{plan.price}</span>
+          <span class="text-xs font-bold text-sport-red uppercase">CLP</span>
+        </div>
+
+        <ul class="space-y-4 mb-10 flex-grow">
+          {plan.features.map((feature) => (
+            <li class="flex items-start gap-3 text-sm font-medium">
+              <Check size={18} className="text-sport-red shrink-0" />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+
+        <Button 
+          variant={plan.featured ? 'primary' : 'outline'} 
+          size="lg" 
+          class="w-full"
+          href={`https://wa.me/${whatsapp.replace(/\s+/g, '')}?text=Hola,%20quiero%20reservar%20el%20plan%20${plan.name}`}
+        >
+          Reservar Cupo
+        </Button>
+      </Card>
+    ))}
+  </div>
+
+  <div class="mt-16 text-center">
+    <div class="inline-flex items-center gap-4 bg-carbon/5 px-6 py-3 rounded-full border border-carbon/10">
+      <div class="flex -space-x-2">
+        {[1,2,3,4].map(i => (
+          <div class={`w-8 h-8 rounded-full border-2 border-white bg-platinum overflow-hidden`}>
+            <img src={`https://i.pravatar.cc/150?u=${i}`} alt="User" />
+          </div>
+        ))}
+      </div>
+      <p class="text-sm font-bold uppercase tracking-tight">
+        Solo quedan <span class="text-sport-red">3 cupos</span> para esta semana
+      </p>
+    </div>
+  </div>
+</Section>

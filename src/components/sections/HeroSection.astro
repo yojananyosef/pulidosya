@@ -1,0 +1,68 @@
+---
+import Button from '../ui/Button.astro';
+import Heading from '../ui/Heading.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/4.webp';
+import { SITE_DATA } from '../../data/site';
+
+const { hero } = SITE_DATA;
+---
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-carbon">
+  <!-- Video Background Placeholder -->
+  <div class="absolute inset-0 z-0">
+    <div class="absolute inset-0 bg-gradient-to-b from-carbon/80 via-carbon/40 to-carbon z-10"></div>
+    <Image 
+      src={heroImage} 
+      alt="Premium Detailing" 
+      class="w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="container-custom relative z-20 pt-20">
+    <div class="max-w-4xl">
+      <div class="inline-block bg-sport-red px-3 py-1 mb-6 text-sm font-bold uppercase tracking-widest animate-pulse">
+        {hero.badge}
+      </div>
+      
+      <Heading level={1} light>
+        <Fragment set:html={hero.title} />
+      </Heading>
+      
+      <p class="text-xl md:text-2xl text-platinum/90 mb-10 max-w-2xl font-medium leading-relaxed" set:html={hero.subtitle} />
+      
+      <div class="flex flex-col sm:flex-row gap-4">
+        <Button href="#pricing" size="xl" class="w-full sm:w-auto">
+          {hero.primaryCTA}
+        </Button>
+        <Button href="#process" variant="outline" size="xl" class="w-full sm:w-auto">
+          {hero.secondaryCTA}
+        </Button>
+      </div>
+      
+      <div class="mt-12 flex items-center gap-6 text-sm text-platinum/60">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-sport-red" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+          <span>Tecnología Cerámica Alemana</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-sport-red" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+          <span>Garantía de Satisfacción</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce hidden md:block">
+    <svg class="w-6 h-6 text-platinum/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+    </svg>
+  </div>
+</section>

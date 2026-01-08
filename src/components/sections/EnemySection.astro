@@ -1,0 +1,59 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../ui/Heading.astro';
+import Card from '../ui/Card.astro';
+import { AlertTriangle, Trash2, Zap, Droplets, TrendingDown } from 'lucide-preact';
+import { SITE_DATA } from '../../data/site';
+
+const { enemy } = SITE_DATA;
+
+const iconMap = {
+  Trash2,
+  Zap,
+  Droplets,
+  TrendingDown
+};
+---
+
+<Section id="enemy" background="darker">
+  <div class="max-w-4xl mx-auto text-center mb-16">
+    <div class="inline-flex items-center gap-2 text-sport-red font-bold uppercase tracking-wider mb-4">
+      <AlertTriangle size={20} />
+      <span>Peligro Silencioso</span>
+    </div>
+    <Heading level={2} align="center">
+      {enemy.title}
+    </Heading>
+    <p class="text-xl text-platinum/70">
+      {enemy.subtitle}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {enemy.points.map((point) => {
+      const Icon = iconMap[point.icon as keyof typeof iconMap];
+      return (
+        <Card class={`flex flex-col gap-4 ${point.specialClass || ''}`}>
+          {point.highlight ? (
+            <div class="text-3xl font-black text-sport-red mb-2">{point.highlight}</div>
+          ) : (
+            <div class="w-12 h-12 bg-red-900/20 rounded-full flex items-center justify-center text-sport-red">
+              <Icon size={24} />
+            </div>
+          )}
+          <h3 class="text-xl font-bold font-montserrat uppercase">{point.title}</h3>
+          <p class="text-platinum/60">
+            {point.description}
+          </p>
+        </Card>
+      );
+    })}
+  </div>
+
+  <div class="mt-16 text-center">
+    <p class="text-2xl font-montserrat font-bold mb-8">¿Vas a seguir destruyendo tu inversión?</p>
+    <a href="#process" class="text-sport-red font-bold uppercase tracking-widest border-b-2 border-sport-red pb-1 hover:text-white hover:border-white transition-all">
+      Descubre Cómo Proteger Tu Auto →
+    </a>
+  </div>
+</Section>

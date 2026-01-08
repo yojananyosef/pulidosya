@@ -1,0 +1,82 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../ui/Heading.astro';
+import { Search, Scissors, Star, Shield, CheckCircle } from 'lucide-preact';
+import ProcessVideo from '../interactive/ProcessVideo';
+import videoProceso from '../../assets/1.mp4';
+import videoThumbnail from '../../assets/3.webp';
+import { SITE_DATA } from '../../data/site';
+import { getImage } from 'astro:assets';
+
+const { process } = SITE_DATA;
+
+const optimizedThumbnail = await getImage({ src: videoThumbnail, width: 800, format: 'webp' });
+
+const iconMap = {
+  Search,
+  Scissors,
+  Star,
+  Shield,
+  CheckCircle
+};
+---
+
+<Section id="process" background="darker">
+  <div class="max-w-4xl mx-auto text-center mb-20">
+    <div class="text-sport-red font-bold uppercase tracking-wider mb-4">
+      Ingeniería en Detailing
+    </div>
+    <Heading level={2} align="center">
+      {process.title}
+    </Heading>
+    <p class="text-xl text-platinum/70">
+      {process.subtitle}
+    </p>
+  </div>
+
+  <div class="relative">
+    <!-- Desktop Timeline Line -->
+    <div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-white/10 -translate-y-1/2 z-0"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 relative z-10">
+      {process.steps.map((step, index) => {
+        const Icon = iconMap[step.icon as keyof typeof iconMap];
+        return (
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 bg-carbon border-2 border-sport-red rounded-full flex items-center justify-center text-sport-red mb-6 relative shadow-[0_0_20px_rgba(230,0,0,0.3)]">
+              <Icon size={28} />
+              <div class="absolute -top-2 -right-2 bg-sport-red text-white text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center">
+                0{index + 1}
+              </div>
+            </div>
+            <h3 class="text-lg font-bold font-montserrat uppercase mb-3 leading-tight">{step.title}</h3>
+            <p class="text-sm text-platinum/50 leading-relaxed">{step.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="mt-24 bg-white/5 p-8 md:p-12 rounded-sm border border-white/10 max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h3 class="text-2xl font-black font-montserrat uppercase mb-6 italic">
+          <Fragment set:html={process.comparison.title} />
+        </h3>
+        <ul class="space-y-4">
+          {process.comparison.items.map((item) => (
+            <li class="flex items-start gap-3">
+              <div class={`mt-1 ${item.type === 'positive' ? 'text-green-500' : 'text-sport-red'}`}>
+                {item.type === 'positive' ? '✓' : '✕'}
+              </div>
+              <p class="text-platinum/60" set:html={item.text} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <ProcessVideo client:visible videoSrc={videoProceso} thumbnailSrc={optimizedThumbnail.src} />
+      </div>
+    </div>
+  </div>
+</Section>

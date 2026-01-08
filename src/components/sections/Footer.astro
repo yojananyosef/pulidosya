@@ -1,0 +1,42 @@
+---
+import { SITE_DATA } from '../../data/site';
+const { whatsapp, email, address } = SITE_DATA;
+---
+
+<footer class="bg-carbon border-t border-white/5 py-12 pb-32">
+  <div class="container-custom">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+      <div>
+        <div class="text-2xl font-black font-montserrat uppercase tracking-tighter mb-6">
+          Pulidos<span class="text-sport-red">Ya</span>
+        </div>
+        <p class="text-platinum/50 text-sm leading-relaxed max-w-xs">
+          Expertos en restauración y protección de vehículos de alta gama. Tecnología cerámica alemana para resultados insuperables.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold uppercase mb-6 text-sm tracking-widest text-white">Contacto</h4>
+        <ul class="space-y-4 text-platinum/70 text-sm">
+          <li>{address}</li>
+          <li>{whatsapp}</li>
+          <li>{email}</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold uppercase mb-6 text-sm tracking-widest text-white">Horarios</h4>
+        <ul class="space-y-4 text-platinum/70 text-sm">
+          <li>Lunes a Viernes: 09:00 - 18:00</li>
+          <li>Sábados: 09:00 - 13:00</li>
+          <li>Domingos: Cerrado (Solo urgencias)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-platinum/30 uppercase tracking-widest font-bold">
+      <p>© {new Date().getFullYear()} PulidosYa Detailing. Todos los derechos reservados.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white">Privacidad</a>
+        <a href="#" class="hover:text-white">Términos</a>
+      </div>
+    </div>
+  </div>
+</footer>

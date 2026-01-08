@@ -1,0 +1,69 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../ui/Heading.astro';
+import Card from '../ui/Card.astro';
+import { Star, Quote } from 'lucide-preact';
+import { SITE_DATA } from '../../data/site';
+
+const { testimonials } = SITE_DATA;
+---
+
+<Section id="testimonials" background="darker">
+  <div class="max-w-4xl mx-auto text-center mb-16">
+    <div class="text-sport-red font-bold uppercase tracking-wider mb-4">
+      Prueba Social
+    </div>
+    <Heading level={2} align="center">
+      Lo que dicen los dueños de vehículos premium
+    </Heading>
+    <p class="text-xl text-platinum/70">
+      Más de 500 propietarios confían en nosotros para proteger sus activos más valiosos.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {testimonials.map((t) => (
+      <Card class="relative pt-12">
+        <div class="absolute top-6 right-6 text-sport-red opacity-20">
+          <Quote size={40} />
+        </div>
+        
+        <div class="flex gap-1 mb-4">
+          {Array(t.stars).fill(0).map(() => (
+            <Star size={16} fill="currentColor" class="text-yellow-500" />
+          ))}
+        </div>
+
+        <p class="text-platinum/80 italic mb-8 leading-relaxed">
+          "{t.comment}"
+        </p>
+
+        <div class="mt-auto pt-6 border-t border-white/5">
+          <div class="font-bold text-white uppercase tracking-tight">{t.name}</div>
+          <div class="text-xs text-platinum/40 font-bold uppercase tracking-widest mt-1">{t.vehicle}</div>
+          <div class="inline-block bg-sport-red/10 text-sport-red text-[10px] font-black px-2 py-0.5 rounded-full mt-3 uppercase tracking-tighter">
+            {t.tag}
+          </div>
+        </div>
+      </Card>
+    ))}
+  </div>
+
+  <div class="mt-16 text-center">
+    <div class="flex flex-col items-center">
+      <div class="flex -space-x-3 mb-4">
+        {[1,2,3,4,5].map(i => (
+          <img 
+            src={`https://i.pravatar.cc/100?u=${i + 20}`} 
+            alt="User" 
+            class="w-12 h-12 rounded-full border-4 border-carbon"
+            loading="lazy"
+          />
+        ))}
+      </div>
+      <p class="text-sm font-bold uppercase tracking-widest">
+        4.9/5 Estrellas en Google Reviews — <span class="text-sport-red">Basado en 250+ opiniones</span>
+      </p>
+    </div>
+  </div>
+</Section>

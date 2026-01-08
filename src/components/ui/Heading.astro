@@ -1,0 +1,35 @@
+---
+interface Props {
+  level?: 1 | 2 | 3 | 4;
+  align?: 'left' | 'center' | 'right';
+  class?: string;
+  light?: boolean;
+}
+
+const { level = 2, align = 'left', class: className, light = false } = Astro.props;
+
+const Tag = `h${level}` as any;
+
+const alignments = {
+  left: 'text-left',
+  center: 'text-center mx-auto',
+  right: 'text-right'
+};
+
+const sizes = {
+  1: 'text-4xl md:text-6xl lg:text-7xl leading-tight mb-6',
+  2: 'text-3xl md:text-5xl leading-tight mb-4',
+  3: 'text-2xl md:text-3xl mb-3',
+  4: 'text-xl md:text-2xl mb-2'
+};
+---
+
+<Tag class:list={[
+  'font-montserrat font-extrabold uppercase tracking-tighter',
+  alignments[align],
+  sizes[level as 1|2|3|4],
+  light ? 'text-white' : 'text-inherit',
+  className
+]}>
+  <slot />
+</Tag>

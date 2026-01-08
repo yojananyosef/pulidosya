@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-carbon: #121212;
+  --color-platinum: #E5E5E5;
+  --color-sport-red: #E60000;
+  
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+  }
+
+  body {
+    @apply bg-carbon text-white font-inter antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-montserrat font-bold uppercase tracking-tight;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}

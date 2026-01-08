@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import EnemySection from '../components/sections/EnemySection.astro';
+import TransformationSection from '../components/sections/TransformationSection.astro';
+import ProcessSection from '../components/sections/ProcessSection.astro';
+import PricingSection from '../components/sections/PricingSection.astro';
+import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
+import BonusSection from '../components/sections/BonusSection.astro';
+import UrgencySection from '../components/sections/UrgencySection.astro';
+import FAQSection from '../components/sections/FAQSection.astro';
+import Footer from '../components/sections/Footer.astro';
+import TrustBar from '../components/ui/TrustBar.astro';
+import WhatsAppSticky from '../components/ui/WhatsAppSticky.astro';
+import LeadCapturePopup from '../components/interactive/LeadCapturePopup';
+---
+
+<Layout title="PulidosYa | Detailing Automotriz Premium & Sellado Diamante">
+	<main>
+		<HeroSection />
+		<EnemySection />
+		<TransformationSection />
+		<ProcessSection />
+		
+		<TrustBar />
+
+		<PricingSection />
+		<TestimonialsSection />
+		<BonusSection />
+		<UrgencySection />
+		<FAQSection />
+
+		<Footer />
+	</main>
+
+	<WhatsAppSticky />
+	<LeadCapturePopup client:idle />
+</Layout>
+
+<style is:global>
+	@keyframes marquee {
+		0% { transform: translateX(0); }
+		100% { transform: translateX(-50%); }
+	}
+	.animate-marquee {
+		animation: marquee 30s linear infinite;
+	}
+</style>

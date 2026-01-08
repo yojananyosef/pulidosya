@@ -1,0 +1,62 @@
+---
+import BeforeAfterSlider from '../interactive/BeforeAfterSlider';
+import Heading from '../ui/Heading.astro';
+import { SITE_DATA } from '../../data/site';
+import { getImage } from 'astro:assets';
+
+const { transformations } = SITE_DATA;
+
+// Import all images from assets
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/*.webp');
+
+const cases = await Promise.all(transformations.cases.map(async (item) => {
+  const beforeImg = await images[`../../assets/${item.before}`]();
+  const afterImg = await images[`../../assets/${item.after}`]();
+  
+  const optimizedBefore = await getImage({ src: beforeImg.default, width: 800, format: 'webp' });
+  const optimizedAfter = await getImage({ src: afterImg.default, width: 800, format: 'webp' });
+
+  return {
+    ...item,
+    beforeSrc: optimizedBefore.src,
+    afterSrc: optimizedAfter.src
+  };
+}));
+---
+
+<section id="transformaciones" class="py-24 bg-carbon-dark relative overflow-hidden">
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="max-w-3xl mx-auto text-center mb-16">
+      <Heading level={2} align="center">
+        <Fragment set:html={transformations.title} />
+      </Heading>
+      <p class="text-gray-400 text-lg">
+        {transformations.subtitle}
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      {cases.map((item) => (
+        <div class="space-y-6">
+          <BeforeAfterSlider 
+            client:visible
+            beforeImage={item.beforeSrc}
+            afterImage={item.afterSrc}
+          />
+          <div class="flex justify-between items-center px-2">
+            <div>
+              <h3 class="text-xl font-black text-white uppercase tracking-tighter">{item.car}</h3>
+              <p class="text-gray-500 text-sm">{item.description}</p>
+            </div>
+            <div class="bg-sport-red/10 border border-sport-red/20 px-3 py-1 rounded-full">
+              <span class="text-sport-red font-bold text-xs">{item.badge}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Background Decoration -->
+  <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-sport-red/5 to-transparent pointer-events-none"></div>
+</section>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  id?: string;
+  background?: 'carbon' | 'white' | 'platinum' | 'darker';
+  class?: string;
+  containerClass?: string;
+}
+
+const { 
+  id, 
+  background = 'carbon', 
+  class: className,
+  containerClass 
+} = Astro.props;
+
+const backgrounds = {
+  carbon: 'bg-carbon text-white',
+  white: 'bg-white text-carbon',
+  platinum: 'bg-platinum text-carbon',
+  darker: 'bg-[#0a0a0a] text-white'
+};
+---
+
+<section id={id} class:list={['py-16 md:py-24 overflow-hidden', backgrounds[background], className]}>
+  <div class:list={['container-custom', containerClass]}>
+    <slot />
+  </div>
+</section>

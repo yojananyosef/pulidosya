@@ -1,0 +1,52 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../ui/Heading.astro';
+import Card from '../ui/Card.astro';
+import { Gift, BookOpen, Wrench, ShieldCheck, Zap } from 'lucide-preact';
+import { SITE_DATA } from '../../data/site';
+
+const { bonuses } = SITE_DATA;
+
+const iconMap = {
+  BookOpen,
+  Wrench,
+  ShieldCheck,
+  Zap
+};
+---
+
+<Section id="bonuses" background="darker">
+  <div class="max-w-4xl mx-auto text-center mb-16">
+    <div class="inline-flex items-center gap-2 text-sport-red font-bold uppercase tracking-wider mb-4">
+      <Gift size={20} />
+      <span>Solo por Tiempo Limitado</span>
+    </div>
+    <Heading level={2} align="center">
+      {bonuses.title}
+    </Heading>
+    <p class="text-xl text-platinum/70" set:html={bonuses.subtitle} />
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    {bonuses.items.map((bonus) => {
+      const Icon = iconMap[bonus.icon as keyof typeof iconMap];
+      return (
+        <Card class="flex flex-col items-center text-center border-sport-red/20 bg-sport-red/5">
+          <div class="w-14 h-14 bg-sport-red/10 rounded-full flex items-center justify-center text-sport-red mb-6">
+            <Icon size={28} />
+          </div>
+          <h3 class="text-lg font-bold font-montserrat uppercase mb-3 leading-tight">{bonus.title}</h3>
+          <p class="text-sm text-platinum/50 mb-4 flex-grow">{bonus.description}</p>
+          <div class="text-sport-red font-black text-xl uppercase italic tracking-widest">
+            {bonus.value}
+          </div>
+        </Card>
+      );
+    })}
+  </div>
+
+  <div class="mt-16 p-8 bg-sport-red text-white rounded-sm text-center max-w-3xl mx-auto">
+    <h3 class="text-2xl font-black font-montserrat uppercase mb-2 italic">Valor Total de Bonos: {bonuses.totalValue}</h3>
+    <p class="font-bold uppercase tracking-widest text-sm opacity-80">Incluidos gratis al reservar tu cita hoy</p>
+  </div>
+</Section>
